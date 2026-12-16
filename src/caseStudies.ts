@@ -8,6 +8,7 @@ import handlyShot from './assets/shots/handly-ai.jpg'
 import confluenceShot from './assets/shots/confluence-editor.jpg'
 import totalShot from './assets/shots/total-crystallattice.jpg'
 import gddShot from './assets/shots/global-drug-development-map.jpg'
+import { featured } from './content'
 
 export type Layer = {
   name: string
@@ -922,5 +923,12 @@ export const globalDrugDevelopment: CaseStudyData = {
   note: 'The recognition went to North Studio’s redesign as a whole, built by the team. The screenshot and walkthrough use the public map, which may have changed since my contract ended in January 2020.',
 }
 
-/** Every case study, in the order the Work page lists them. Add new ones here. */
-export const caseStudies: CaseStudyData[] = [globalDrugDevelopment, tidyPlan, handly, total, dsn, confluence, farmhack]
+/** Every case study page. Which ones are listed, and in what order, is set by `featured` in content.ts. */
+export const caseStudies: CaseStudyData[] = [globalDrugDevelopment, tidyPlan, confluence, farmhack, handly, total, dsn]
+
+/** The listed case studies, in the order content.ts gives. */
+export const featuredStudies = featured.map((slug) => {
+  const study = caseStudies.find((c) => c.slug === slug)
+  if (!study) throw new Error(`featured: no case study with slug "${slug}"`)
+  return study
+})

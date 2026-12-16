@@ -29,8 +29,8 @@ export const profile = {
   email: '',
 }
 
-/** The case studies the homepage features, in order, by slug. The Work page lists them all. */
-export const featured = ['global-drug-development', 'tidy-plan-managers', 'handly-ai', 'data-science-nigeria']
+/** The case studies listed on the homepage and the Work page, in order, by slug. */
+export const featured = ['global-drug-development', 'tidy-plan-managers', 'confluence', 'farmhackai', 'handly-ai', 'total']
 
 export const workIntro = 'Client systems and independent projects, with the decisions behind them.'
 

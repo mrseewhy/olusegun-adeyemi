@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { caseStudies } from './caseStudies'
+import { caseStudies, featuredStudies } from './caseStudies'
 import { CaseRow, ClientCard, ContactBlock, ProjectRow } from './components'
 import { clientWork, profile, projectCategories, projects } from './content'
 import { Layout, PageHero } from './Layout'
@@ -35,7 +35,7 @@ export default function WorkPage() {
             <p>Written up in full: the problem, what I built, and the decisions behind it.</p>
           </header>
           <ul className="cases">
-            {caseStudies.map((c, i) => (
+            {featuredStudies.map((c, i) => (
               <CaseRow key={c.slug} c={c} index={i} />
             ))}
           </ul>

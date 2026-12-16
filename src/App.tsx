@@ -1,19 +1,13 @@
 import { AdireCloth } from './Adire'
 import portrait from './assets/olusegun.jpg'
-import { caseStudies } from './caseStudies'
+import { caseStudies, featuredStudies } from './caseStudies'
 import { CaseRow, ContactBlock, SectionHead } from './components'
-import { earlier, featured, production, profile, stack, workIntro } from './content'
+import { earlier, production, profile, stack, workIntro } from './content'
 import { useScrollProgress } from './hooks'
 import { Layout } from './Layout'
 
 const bySlug = (slug?: string) => caseStudies.find((c) => c.slug === slug)
 
-/** The featured case studies, in the order content.ts lists them. */
-const featuredStudies = featured.map((slug) => {
-  const study = bySlug(slug)
-  if (!study) throw new Error(`featured: no case study with slug "${slug}"`)
-  return study
-})
 
 const linkedin = profile.links.find((l) => l.label === 'LinkedIn')?.href
 
