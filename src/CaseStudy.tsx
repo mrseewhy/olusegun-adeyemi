@@ -1,0 +1,200 @@
+import { useEffect } from 'react'
+import type { CaseStudyData } from './caseStudies'
+import { profile } from './content'
+import { EvalRun } from './EvalRun'
+import { LoadBar } from './LoadBar'
+import { BrowserFrame, ContactBlock } from './components'
+import { Layout, PageHero } from './Layout'
+
+const linkedin = profile.links.find((l) => l.label === 'LinkedIn')?.href
+
+export default function CaseStudy({ study }: { study: CaseStudyData }) {
+  useEffect(() => {
+    document.title = `${study.client} case study · ${profile.name}`
+  }, [study.client])
+
+  return (
+    <Layout page="work">
+      <div className="cs">
+        <div className="dark">
+          <PageHero
+            back={{ href: '/work', label: 'Back to work' }}
+            label="Case study"
+            title={study.client}
+            description={study.title}
+          >
+            <dl className="cs-meta">
+              <div>
+                <dt>My role</dt>
+                <dd>{study.role}</dd>
+              </div>
+              {study.period && (
+                <div>
+                  <dt>When</dt>
+                  <dd>{study.period}</dd>
+                </div>
+              )}
+              <div>
+                <dt>Stack</dt>
+                <dd>{study.stack.join(', ')}</dd>
+              </div>
+            </dl>
+            {study.links && (
+              <div className="actions cs-links">
+                {study.links.map((l, i) => (
+                  <a
+                    key={l.href}
+                    className={`btn ${i === 0 ? 'btn-gold' : 'btn-line-light'}`}
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </PageHero>
+          <div className="wrap cs-proof">
+            {study.proof.kind === 'loadbar' ? (
+              <LoadBar caption="Time for the server to respond: before my changes, and the live site today">
+                {study.note && <p className="cs-footnote">{study.note}</p>}
+              </LoadBar>
+            ) : study.proof.kind === 'evalrun' ? (
+              <EvalRun
+                caption={study.proof.caption}
+                groups={study.proof.groups}
+                runs={study.proof.runs}
+                note={study.note}
+              />
+            ) : (
+              <div className="shift">
+                <div className="shift-col shift-before">
+                  <p className="shift-label">Before</p>
+                  <p className="shift-big">{study.proof.before.title}</p>
+                  <p className="shift-body">{study.proof.before.body}</p>
+                </div>
+                <div className="shift-arrow" aria-hidden="true" />
+                <div className="shift-col shift-after">
+                  <p className="shift-label">After</p>
+                  <p className="shift-big">{study.proof.after.title}</p>
+                  <p className="shift-body">{study.proof.after.body}</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <article className="light cs-body">
+          <div className="wrap cs-grid">
+            <figure className="cs-shot">
+              <BrowserFrame
+                src={study.shot.src}
+                alt={`${study.client} website`}
+                url={study.shot.url}
+                scrolls={study.shot.scrolls}
+              />
+              {(study.shot.caption || study.shot.scrolls) && (
+                <figcaption>
+                  {study.shot.caption ?? 'Hover to scroll through the site.'}
+                </figcaption>
+              )}
+            </figure>
+
+            <p className="cs-summary">{study.summary}</p>
+
+            <section className="cs-section" aria-labelledby="cs-situation">
+              <h2 id="cs-situation">The situation</h2>
+              {study.situation.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </section>
+
+            <section className="cs-section" aria-labelledby="cs-diagnosis">
+              <h2 id="cs-diagnosis">{study.findings.title}</h2>
+              <p>{study.findings.intro}</p>
+              <ul className="cs-findings">
+                {study.findings.items.map((d) => (
+                  <li key={d.title}>
+                    <h3>{d.title}</h3>
+                    <p>{d.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="cs-section cs-section-wide" aria-labelledby="cs-fix">
+              <h2 id="cs-fix">{study.fix.title}</h2>
+              <p>{study.fix.intro}</p>
+              <figure className="flow" aria-label={study.fix.caption}>
+                <div className="flow-visitor">
+                  <span>{study.fix.entry}</span>
+                </div>
+                <ol className="flow-layers">
+                  {study.fix.layers.map((l, i) =>
+                    l.branches ? (
+                      <li key={l.name} className="flow-branches" style={{ animationDelay: `${i * 0.12}s` }}>
+                        <p className="flow-branches-label">{l.role}</p>
+                        <ul>
+                          {l.branches.map((b) => (
+                            <li key={b.name} className="flow-branch">
+                              <h3>{b.name}</h3>
+                              <p>{b.role}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    ) : (
+                      <li key={l.name} className="flow-layer" style={{ animationDelay: `${i * 0.12}s` }}>
+                        <h3>{l.name}</h3>
+                        <p>{l.role}</p>
+                        {l.note && <p className="flow-note">{l.note}</p>}
+                      </li>
+                    ),
+                  )}
+                </ol>
+                <figcaption>{study.fix.caption}</figcaption>
+              </figure>
+            </section>
+
+            <section className="cs-section" aria-labelledby="cs-tradeoffs">
+              <h2 id="cs-tradeoffs">Trade-offs I had to manage</h2>
+              <div className="cs-tradeoffs">
+                {study.tradeoffs.map((t) => (
+                  <div key={t.title}>
+                    <h3>{t.title}</h3>
+                    <p>{t.body}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="cs-section" aria-labelledby="cs-results">
+              <h2 id="cs-results">Results</h2>
+              <ul className="cs-results">
+                {study.results.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="cs-section" aria-labelledby="cs-lessons">
+              <h2 id="cs-lessons">What I'd do differently</h2>
+              <ul className="cs-lessons">
+                {study.lessons.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </article>
+
+        <ContactBlock
+          linkedin={linkedin}
+          title="Want the full story in an interview?"
+          text="I'm happy to go deeper on any of this, including what I'd change about the architecture today."
+        />
+      </div>
+    </Layout>
+  )
+}

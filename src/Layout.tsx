@@ -1,0 +1,165 @@
+import { useEffect, useState } from 'react'
+import { profile } from './content'
+import { useActiveSection } from './hooks'
+
+export type PageKey = 'home' | 'work'
+
+type NavItem = { label: string; page?: string; section: string }
+
+// Work is a page of its own; the rest are homepage sections.
+const items: NavItem[] = [
+  { label: 'Work', page: '/work', section: 'work' },
+  { label: 'Experience', section: 'experience' },
+  { label: 'Stack', section: 'stack' },
+  { label: 'Contact', section: 'contact' },
+]
+
+const homeSections = items.map((i) => i.section)
+const noSections: string[] = []
+const year = new Date().getFullYear()
+
+function hrefFor(item: NavItem, page: PageKey) {
+  if (item.page) return item.page
+  return page === 'home' ? `#${item.section}` : `/#${item.section}`
+}
+
+function SiteNav({ page }: { page: PageKey }) {
+  const [open, setOpen] = useState(false)
+  const activeSection = useActiveSection(page === 'home' ? homeSections : noSections)
+
+  const isActive = (item: NavItem) =>
+    page === 'home' ? activeSection === item.section : item.page !== undefined && page === item.section
+
+  // Close the mobile menu with Escape or when the screen grows past the breakpoint.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const mq = window.matchMedia('(min-width: 901px)')
+    const onResize = () => mq.matches && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    mq.addEventListener('change', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      mq.removeEventListener('change', onResize)
+    }
+  }, [open])
+
+  return (
+    <header className={`nav${open ? ' nav-open' : ''}`}>
+      <a className="nav-mark" href="/" onClick={() => setOpen(false)}>
+        {profile.name}
+      </a>
+
+      <nav aria-label="Main" className="nav-main">
+        <ul className="nav-links" id="nav-menu">
+          {items.map((item) => (
+            <li key={item.label}>
+              <a
+                href={hrefFor(item, page)}
+                aria-current={isActive(item) ? (item.page ? 'page' : 'true') : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="nav-actions">
+        <a className="btn btn-gold btn-sm" href={profile.cvUrl} download>
+          Download CV
+        </a>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="nav-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
+    </header>
+  )
+}
+
+/** Top of every page except the homepage: a way back, a short title and a line of context. */
+export function PageHero({
+  back,
+  title,
+  description,
+  label,
+  children,
+}: {
+  back: { href: string; label: string }
+  title: string
+  description?: string
+  label?: string
+  children?: React.ReactNode
+}) {
+  return (
+    <header className="page-hero wrap">
+      <a className="page-back" href={back.href}>
+        {back.label}
+      </a>
+      {label && <p className="page-label">{label}</p>}
+      <h1 className="page-title">{title}</h1>
+      {description && <p className="page-desc">{description}</p>}
+      {children}
+    </header>
+  )
+}
+
+export function Layout({ page, children }: { page: PageKey; children: React.ReactNode }) {
+  // Arriving from another page at /#section: the browser looks for the target
+  // before React has rendered it, so jump once the page exists.
+  // Images above the target load afterwards and push it down, so keep it
+  // pinned while the layout settles, and let go as soon as the visitor scrolls.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    const target = id ? document.getElementById(id) : null
+    if (!target) return
+    const pin = () => target.scrollIntoView({ behavior: 'instant' })
+    const observer = new ResizeObserver(pin)
+    const release = () => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+      for (const e of ['wheel', 'touchstart', 'keydown']) window.removeEventListener(e, release)
+    }
+    pin()
+    observer.observe(document.body)
+    const timer = window.setTimeout(release, 2500)
+    for (const e of ['wheel', 'touchstart', 'keydown']) window.addEventListener(e, release, { passive: true })
+    return release
+  }, [])
+
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <SiteNav page={page} />
+      <main id="main">{children}</main>
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <p>
+            © {year} {profile.name}
+          </p>
+          <ul>
+            {profile.links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} target="_blank" rel="noreferrer">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </footer>
+    </>
+  )
+}
