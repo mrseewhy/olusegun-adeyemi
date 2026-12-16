@@ -23,6 +23,13 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
             title={study.client}
             description={study.title}
           >
+            {study.credentials && (
+              <ul className="creds creds-hero">
+                {study.credentials.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            )}
             <dl className="cs-meta">
               <div>
                 <dt>My role</dt>

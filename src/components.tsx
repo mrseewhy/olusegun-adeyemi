@@ -108,6 +108,13 @@ export function CaseRow({ c, index }: { c: CaseStudyData; index: number }) {
             {c.period ? `${c.client}, ${c.period}` : c.client}
           </p>
           <h3 className="case-title">{c.title}</h3>
+          {c.credentials && (
+            <ul className="creds">
+              {c.credentials.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          )}
           <p className="case-outcome">{c.outcome}</p>
           <span className="case-cta">Read the case study</span>
         </div>

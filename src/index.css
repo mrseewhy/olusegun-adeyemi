@@ -1207,6 +1207,37 @@ body {
   transition: color 0.2s;
 }
 
+/* Credibility facts: client, partners, awards */
+.creds {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.creds li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.creds li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--gold);
+}
+
+.creds-hero {
+  margin-top: 1.5rem;
+  color: var(--resist, #eef0f6);
+  font-size: 1rem;
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
 .case-outcome {
   margin-top: 1.25rem;
   padding-left: 1rem;

@@ -30,6 +30,8 @@ export type CaseStudyData = {
   role: string
   period: string
   stack: string[]
+  /** Short credibility facts (client, partners, awards) shown on the card and under the page title. */
+  credentials?: string[]
   /** The headline comparison at the top of the page. */
   proof:
     | { kind: 'loadbar' }
@@ -816,10 +818,15 @@ export const globalDrugDevelopment: CaseStudyData = {
   path: '/case-studies/global-drug-development',
   client: 'Global Drug Development Process Map',
   title: 'Designing the content model behind an interactive drug-development map, so one modal always shows the right guidance',
-  outcome: 'I designed the map’s JSON content structure, agreed its format with the backend engineer and set the naming scheme the frontend followed. North Studio’s redesign received an honourable mention in Fast Company’s 2020 Innovation by Design Awards.',
+  outcome: 'I designed the content model and naming scheme behind its interactive map, and agreed the content format with the backend engineer.',
   role: 'Frontend engineer and owner of the content structure, in a team of three. Remote contract with North Studio, Canada',
   period: 'Sep 2019 to Jan 2020',
   stack: ['React', 'Stylus', 'Figma', 'JSON content', 'Django'],
+  credentials: [
+    'For North Studio, Canada',
+    'A Bill & Melinda Gates Foundation and Global Health Network collaboration',
+    'Honourable mention, Fast Company Innovation by Design Awards 2020',
+  ],
   proof: {
     kind: 'shift',
     before: {
