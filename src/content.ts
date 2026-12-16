@@ -30,7 +30,7 @@ export const profile = {
 }
 
 /** The case studies the homepage features, in order, by slug. The Work page lists them all. */
-export const featured = ['tidy-plan-managers', 'handly-ai', 'total', 'data-science-nigeria']
+export const featured = ['global-drug-development', 'tidy-plan-managers', 'handly-ai', 'data-science-nigeria']
 
 export const workIntro = 'Client systems and independent projects, with the decisions behind them.'
 
@@ -76,9 +76,10 @@ export const production: Story[] = [
     client: 'North Studio, Canada',
     role: 'Software engineer, remote contract',
     period: 'Sep 2019 to Jan 2020',
-    title: 'Drug-development research platform',
-    body: 'Built React interfaces and integrated Django APIs for a Gates Foundation-funded platform.',
-    outcome: 'Used by international researchers.',
+    title: 'Global Drug Development Process Map',
+    body: 'One of two frontend engineers, with a backend engineer, on the redesign of an interactive map for research teams. We built it in React and Stylus from Figma designs, reusing one modal across the map. I organised the map’s JSON content in the Django application.',
+    outcome: 'North Studio’s redesign received an honourable mention in Fast Company’s 2020 Innovation by Design Awards.',
+    study: 'global-drug-development',
   },
 ]
 

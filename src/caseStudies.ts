@@ -7,6 +7,7 @@ import tidyShot from './assets/shots/tidyplan-full.jpg'
 import handlyShot from './assets/shots/handly-ai.jpg'
 import confluenceShot from './assets/shots/confluence-editor.jpg'
 import totalShot from './assets/shots/total-crystallattice.jpg'
+import gddShot from './assets/shots/global-drug-development-map.jpg'
 
 export type Layer = {
   name: string
@@ -809,5 +810,117 @@ export const total: CaseStudyData = {
   note: 'Page sizes compare the old WordPress homepage with the new one, both measured in December 2026. The two pages differ in design and content, so the comparison reflects the whole rebuild, not Total alone.',
 }
 
-/** Every case study, in the order the homepage lists them. Add new ones here. */
-export const caseStudies: CaseStudyData[] = [tidyPlan, handly, total, dsn, confluence, farmhack]
+export const globalDrugDevelopment: CaseStudyData = {
+  slug: 'global-drug-development',
+  path: '/case-studies/global-drug-development',
+  client: 'Global Drug Development Process Map',
+  title: 'One modal, many map interactions: an interactive guide to developing medicines, built by a team of three',
+  outcome: 'Co-built the React interface and organised its content, so each click on the map opens the right guidance. North Studio’s redesign received an honourable mention in Fast Company’s 2020 Innovation by Design Awards.',
+  role: 'Frontend engineer, one of two, with a backend engineer. Remote contract with North Studio, Canada',
+  period: 'Sep 2019 to Jan 2020',
+  stack: ['React', 'Stylus', 'Figma', 'JSON content', 'Django'],
+  proof: {
+    kind: 'shift',
+    before: {
+      title: 'One modal',
+      body: 'We started with the Figma designs and a single ready-made UI component: a modal.',
+    },
+    after: {
+      title: 'Every block',
+      body: 'The same modal shows the guidance for whichever block a reader clicks, across seven phases and every category of the map.',
+    },
+  },
+  links: [
+    { label: 'Explore the interactive map', href: 'https://globaldrugdevelopment.tghn.org/process-map/' },
+    { label: 'The Fast Company recognition', href: 'https://www.fastcompany.com/90547977/user-experience-innovation-by-design-2020' },
+  ],
+  shot: {
+    src: gddShot,
+    url: 'https://globaldrugdevelopment.tghn.org/process-map/',
+    scrolls: true,
+    caption: 'The public map in December 2026, with every category expanded. It may have changed since my contract.',
+  },
+
+  summary:
+    'The Global Drug Development Process Map helps research teams explore the stages of developing medicines and drug-delivery devices. When my teammate and I started on North Studio’s redesign, we had the Figma designs and one ready-made component, a modal. By the time we finished, that same modal showed different information depending on where someone clicked on the map. It was the most demanding interface I had built.',
+
+  situation: [
+    'The map was created through a collaboration between the Bill & Melinda Gates Foundation and The Global Health Network. It lays out seven phases, from discovery to launch. A reader opens a category, chooses a coloured block for a phase and reads the guidance for that combination.',
+    'Two blocks can sit next to each other, look almost identical and lead to different information. So the interface had to get two things right at once: show how the information fits together, and open exactly the details the reader asked for.',
+    'I worked remotely with another frontend engineer and a backend engineer at North Studio. The two of us on the frontend turned the supplied designs into an interactive React interface.',
+  ],
+
+  findings: {
+    title: 'What made it hard',
+    intro: 'Most of the work wasn’t in drawing the map. It was in connecting each interaction to the right content.',
+    items: [
+      {
+        title: 'Many blocks that look alike',
+        body: 'Neighbouring blocks share colours and shapes. A dialog could look exactly right while showing the wrong block’s guidance, and nothing on screen would give it away.',
+      },
+      {
+        title: 'Content in a separate place',
+        body: 'The guidance lived in JSON files inside the Django application, not in the components. Every block on the screen needed a reliable path to its own entry.',
+      },
+      {
+        title: 'One supplied component',
+        body: 'The modal was the only UI component we were given. Everything a reader could open had to be shown through it.',
+      },
+      {
+        title: 'A styling tool I hadn’t used',
+        body: 'The project used Stylus. It was my first time with it, so I learned it while working through the layouts and interactions in the designs.',
+      },
+    ],
+  },
+
+  fix: {
+    title: 'How a click reaches the right details',
+    intro:
+      'I organised the JSON content as well as building the interface, so I could see both sides of each interaction: where a reader clicks in the design, and where the matching information lives.',
+    entry: 'Reader clicks a block on the map',
+    caption: 'Every block on the map goes through the same path to the same modal.',
+    layers: [
+      {
+        name: 'The map in React',
+        role: 'Each block knows which category and phase it stands for, so a click says exactly what the reader asked for.',
+      },
+      {
+        name: 'JSON content in the Django app',
+        role: 'The guidance for each block, organised so the interface could find the entry for any selection.',
+        note: 'The part I organised',
+      },
+      {
+        name: 'The supplied modal',
+        role: 'Shows the content for the current selection. Closing it returns the reader to the same overview, ready for the next block.',
+      },
+    ],
+  },
+
+  tradeoffs: [
+    {
+      title: 'One modal instead of many dialogs',
+      body: 'Reusing the supplied modal across the map kept the presentation consistent and saved us building a separate dialog for each block. The cost was that the link between a selection and its content mattered as much as how the modal looked, because a mismatch would look perfectly fine.',
+    },
+    {
+      title: 'Learning Stylus on a live project',
+      body: 'Picking up a new styling tool mid-project slowed the first layouts. Working through the designs one interaction at a time let me learn it without holding up my teammate.',
+    },
+  ],
+
+  results: [
+    'Readers can open the details for one block, close the modal and carry on exploring from the same overview.',
+    'The interactive map is still publicly available.',
+    'In 2020, Fast Company gave North Studio’s redesign an honourable mention in the User Experience category of its Innovation by Design Awards.',
+  ],
+
+  // TODO: confirm these lessons in your own words.
+  lessons: [
+    'Pair each interactive element in the design with a sample of its expected content before building out the full map.',
+    'Test a sequence of clicks across neighbouring blocks, checking that each selection replaces the previous details. That gives both frontend engineers a practical way to review the behaviour together, even when the screens look nearly identical.',
+  ],
+
+  note: 'The recognition went to North Studio’s redesign as a whole, built by the team. The screenshot and walkthrough use the public map, which may have changed since my contract ended in January 2020.',
+}
+
+/** Every case study, in the order the Work page lists them. Add new ones here. */
+export const caseStudies: CaseStudyData[] = [globalDrugDevelopment, tidyPlan, handly, total, dsn, confluence, farmhack]
