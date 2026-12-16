@@ -1424,13 +1424,42 @@ body {
   color: var(--on-light-muted);
 }
 
+/* Same width as the homepage (.wrap). On wide screens each section puts its
+   heading on the left and its text on the right, so lines stay readable. */
 .cs-grid {
   display: grid;
   gap: clamp(3rem, 7vw, 4.5rem);
-  max-width: 46rem;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-  box-sizing: content-box;
+}
+
+.cs-summary {
+  max-width: 52rem;
+}
+
+@media (min-width: 1000px) {
+  .cs-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-content: start;
+  }
+
+  .cs-section > * {
+    grid-column: 2;
+  }
+
+  .cs-section > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    align-self: start;
+    position: sticky;
+    top: 6rem;
+  }
+
+  .cs-findings,
+  .cs-tradeoffs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
 }
 
 .cs-shot figcaption {
