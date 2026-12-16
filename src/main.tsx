@@ -1,27 +1,29 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import './index.css'
 import App from './App.tsx'
-import CaseStudy from './CaseStudy.tsx'
-import { caseStudies } from './caseStudies.ts'
 import WorkPage from './WorkPage.tsx'
-import NotFound from './NotFound.tsx'
+import { Missing, Root, StudyPage } from './routes.tsx'
 
-// A handful of pages: a path lookup is all the routing needed.
-// Anything unknown gets the not-found page.
-function pageFor(path: string) {
-  if (path === '/work') return <WorkPage />
-  if (path === '/case-studies') {
-    // Case studies now live on the Work page; keep old links working.
-    window.history.replaceState(null, '', '/work')
-    return <WorkPage />
-  }
-  const study = caseStudies.find((c) => c.path === path)
-  if (study) return <CaseStudy study={study} />
-  if (path === '/') return <App />
-  return <NotFound path={path} />
-}
+// Every page is also served as its own HTML file (see vite.config.ts), so a direct
+// visit or a refresh works. Once loaded, links move between pages without a reload.
+const router = createBrowserRouter([
+  {
+    element: <Root />,
+    children: [
+      { path: '/', element: <App /> },
+      { path: '/work', element: <WorkPage /> },
+      // Case studies now live on the Work page; keep old links working.
+      { path: '/case-studies', element: <Navigate to="/work" replace /> },
+      { path: '/case-studies/:slug', element: <StudyPage /> },
+      { path: '*', element: <Missing /> },
+    ],
+  },
+])
 
-const path = window.location.pathname.replace(/\/$/, '') || '/'
-
-createRoot(document.getElementById('root')!).render(<StrictMode>{pageFor(path)}</StrictMode>)
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
+)

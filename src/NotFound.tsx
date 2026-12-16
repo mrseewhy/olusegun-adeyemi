@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useEffect } from 'react'
 import { caseStudies } from './caseStudies'
 import { profile } from './content'
@@ -18,12 +19,12 @@ export default function NotFound({ path }: { path: string }) {
           description={`There’s no page at ${path}. The link may be mistyped, or the page may have moved.`}
         >
           <div className="notfound-actions">
-            <a className="btn btn-gold" href="/work">
+            <Link className="btn btn-gold" to="/work">
               See all work
-            </a>
-            <a className="btn btn-line-light" href="/">
+            </Link>
+            <Link className="btn btn-line-light" to="/">
               Go to the homepage
-            </a>
+            </Link>
           </div>
         </PageHero>
       </div>
@@ -37,10 +38,10 @@ export default function NotFound({ path }: { path: string }) {
           <ul className="notfound-list">
             {caseStudies.map((c) => (
               <li key={c.slug}>
-                <a href={c.path}>
+                <Link to={c.path}>
                   <strong>{c.client}</strong>
                   <span>{c.title}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

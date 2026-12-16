@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { AdireCloth } from './Adire'
 import { caseStudies, type CaseStudyData } from './caseStudies'
 import { profile, type ClientWork, type Project } from './content'
@@ -63,9 +64,9 @@ export function ProjectRow({ p, flip }: { p: Project; flip: boolean }) {
           )}
         </div>
         {study && (
-          <a className="tl-link project-case" href={study.path}>
+          <Link className="tl-link project-case" to={study.path}>
             Read the case study
-          </a>
+          </Link>
         )}
       </div>
     </article>
@@ -98,7 +99,7 @@ export function CaseRow({ c, index }: { c: CaseStudyData; index: number }) {
   const [ref, seen] = useInView<HTMLLIElement>(0.35)
   return (
     <li ref={ref} className={seen ? 'seen' : undefined}>
-      <a className={`case${index % 2 === 1 ? ' case-flip' : ''}`} href={c.path}>
+      <Link className={`case${index % 2 === 1 ? ' case-flip' : ''}`} to={c.path}>
         <div className="case-media">
           <BrowserFrame src={c.shot.src} alt={`${c.client} website`} url={c.shot.url} scrolls={c.shot.scrolls} />
           {c.shot.caption && <p className="case-shot-note">{c.shot.caption}</p>}
@@ -118,7 +119,7 @@ export function CaseRow({ c, index }: { c: CaseStudyData; index: number }) {
           <p className="case-outcome">{c.outcome}</p>
           <span className="case-cta">Read the case study</span>
         </div>
-      </a>
+      </Link>
     </li>
   )
 }
@@ -142,9 +143,9 @@ export function SectionHead({
         {intro && <p>{intro}</p>}
       </div>
       {more && (
-        <a className="see-all" href={more.href}>
+        <Link className="see-all" to={more.href}>
           {more.label}
-        </a>
+        </Link>
       )}
     </header>
   )

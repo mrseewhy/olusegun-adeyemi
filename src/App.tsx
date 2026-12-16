@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { Link } from 'react-router'
 import { AdireCloth } from './Adire'
 import portrait from './assets/olusegun.jpg'
 import { caseStudies, featuredStudies } from './caseStudies'
@@ -13,6 +15,9 @@ const linkedin = profile.links.find((l) => l.label === 'LinkedIn')?.href
 
 export default function App() {
   const timelineRef = useScrollProgress<HTMLOListElement>()
+  useEffect(() => {
+    document.title = `${profile.name} · Software engineer`
+  }, [])
   return (
     <Layout page="home">
       <div className="dark" id="top">
@@ -25,9 +30,9 @@ export default function App() {
               <a className="btn btn-gold" href={profile.cvUrl} download>
                 Download CV
               </a>
-              <a className="btn btn-line-light" href="/work">
+              <Link className="btn btn-line-light" to="/work">
                 See my work
-              </a>
+              </Link>
             </div>
             <p className="hero-avail">Open to remote roles.</p>
           </div>
@@ -75,9 +80,9 @@ export default function App() {
                     <p className="tl-text">{s.body}</p>
                     <p className="tl-outcome">{s.outcome}</p>
                     {study && (
-                      <a className="tl-link" href={study.path}>
+                      <Link className="tl-link" to={study.path}>
                         Read the case study
-                      </a>
+                      </Link>
                     )}
                   </div>
                 </li>

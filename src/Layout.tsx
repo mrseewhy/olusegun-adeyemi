@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useEffect, useRef, useState } from 'react'
 import { profile } from './content'
 import { useActiveSection } from './hooks'
@@ -64,23 +65,33 @@ function SiteNav({ page }: { page: PageKey }) {
         if (open && next && !e.currentTarget.contains(next)) setOpen(false)
       }}
     >
-      <a className="nav-mark" href="/" onClick={() => setOpen(false)}>
+      <Link className="nav-mark" to="/" onClick={() => setOpen(false)}>
         {profile.name}
-      </a>
+      </Link>
 
       <nav aria-label="Main" className="nav-main">
         <ul className="nav-links" id="nav-menu">
-          {items.map((item) => (
-            <li key={item.label}>
-              <a
-                href={hrefFor(item, page)}
-                aria-current={isActive(item) ? (item.page ? 'page' : 'true') : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {items.map((item) => {
+            const href = hrefFor(item, page)
+            const props = {
+              'aria-current': isActive(item) ? (item.page ? ('page' as const) : ('true' as const)) : undefined,
+              onClick: () => setOpen(false),
+            }
+            return (
+              <li key={item.label}>
+                {/* A section on this page is a plain anchor, so the browser scrolls to it. */}
+                {href.startsWith('#') ? (
+                  <a href={href} {...props}>
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link to={href} {...props}>
+                    {item.label}
+                  </Link>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </nav>
 
@@ -122,9 +133,9 @@ export function PageHero({
 }) {
   return (
     <header className="page-hero wrap">
-      <a className="page-back" href={back.href}>
+      <Link className="page-back" to={back.href}>
         {back.label}
-      </a>
+      </Link>
       {label && <p className="page-label">{label}</p>}
       <h1 className="page-title">{title}</h1>
       {description && <p className="page-desc">{description}</p>}
