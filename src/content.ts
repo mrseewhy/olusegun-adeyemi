@@ -10,6 +10,8 @@ import macwatson from './assets/shots/macwatson-full.jpg'
 import kbright from './assets/shots/kbright-full.jpg'
 import confluence from './assets/shots/confluence-full.jpg'
 import dsn from './assets/shots/dsn-full.jpg'
+import unitylifecare from './assets/shots/unitylifecare-full.jpg'
+import tabhse from './assets/shots/tabhse-full.jpg'
 
 export const profile = {
   name: 'Olusegun Adeyemi',
@@ -251,5 +253,21 @@ export const clientWork: ClientWork[] = [
     summary: 'Mobile-first pledge platform encouraging Nigerians to vote in 2027.',
     stack: 'React and Vite on Cloudflare: one action, built for sharing',
     live: 'https://iwillvotein2027.ng/',
+  },
+  {
+    name: 'Unity Lifecare',
+    kind: 'Disability support provider',
+    image: unitylifecare,
+    summary: 'Website and participant intake for an NDIS-registered disability support provider in Australia.',
+    stack: 'Laravel, Livewire, Tailwind CSS',
+    live: 'https://unitylifecare.com.au/',
+  },
+  {
+    name: 'TAB HSE Services',
+    kind: 'Health and safety consultancy',
+    image: tabhse,
+    summary: 'Website for a Nigerian health, safety and environment consultancy: services, training and consultation requests.',
+    stack: 'React, Vite, Tailwind CSS, Cloudflare',
+    live: 'https://tabhseservices.com/',
   },
 ]
