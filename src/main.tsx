@@ -5,9 +5,10 @@ import App from './App.tsx'
 import CaseStudy from './CaseStudy.tsx'
 import { caseStudies } from './caseStudies.ts'
 import WorkPage from './WorkPage.tsx'
+import NotFound from './NotFound.tsx'
 
 // A handful of pages: a path lookup is all the routing needed.
-// Anything unknown falls back to the homepage.
+// Anything unknown gets the not-found page.
 function pageFor(path: string) {
   if (path === '/work') return <WorkPage />
   if (path === '/case-studies') {
@@ -17,7 +18,8 @@ function pageFor(path: string) {
   }
   const study = caseStudies.find((c) => c.path === path)
   if (study) return <CaseStudy study={study} />
-  return <App />
+  if (path === '/') return <App />
+  return <NotFound path={path} />
 }
 
 const path = window.location.pathname.replace(/\/$/, '') || '/'

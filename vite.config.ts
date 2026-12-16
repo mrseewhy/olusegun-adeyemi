@@ -1,7 +1,31 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { defineConfig, type Plugin } from 'vite'
+
+// Cloudflare Pages serves 404.html, with a 404 status, for any address it has no file for.
+// The real pages are listed in _redirects so they get the app with a 200 instead.
+// Case-study paths are read from caseStudies.ts, so a new case study is picked up automatically.
+function cloudflareRoutes(): Plugin {
+  return {
+    name: 'cloudflare-routes',
+    apply: 'build',
+    closeBundle() {
+      const dist = resolve(__dirname, 'dist')
+      const studies = readFileSync(resolve(__dirname, 'src/caseStudies.ts'), 'utf8')
+      const paths = ['/work', ...[...studies.matchAll(/path: '(\/case-studies\/[a-z0-9-]+)'/g)].map((m) => m[1])]
+      const lines = [
+        '/case-studies /work 301',
+        '/case-studies/ /work 301',
+        ...paths.flatMap((p) => [`${p} /index.html 200`, `${p}/ /index.html 200`]),
+      ]
+      writeFileSync(resolve(dist, '_redirects'), lines.join('\n') + '\n')
+      copyFileSync(resolve(dist, 'index.html'), resolve(dist, '404.html'))
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cloudflareRoutes()],
 })

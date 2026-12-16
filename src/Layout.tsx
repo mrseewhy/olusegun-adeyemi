@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { profile } from './content'
 import { useActiveSection } from './hooks'
 
-export type PageKey = 'home' | 'work'
+export type PageKey = 'home' | 'work' | 'notfound'
 
 type NavItem = { label: string; page?: string; section: string }
 
