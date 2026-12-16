@@ -77,7 +77,7 @@ export const production: Story[] = [
     role: 'Software engineer, remote contract',
     period: 'Sep 2019 to Jan 2020',
     title: 'Global Drug Development Process Map',
-    body: 'One of two frontend engineers, with a backend engineer, on the redesign of an interactive map for research teams. We built it in React and Stylus from Figma designs, reusing one modal across the map. I organised the map’s JSON content in the Django application.',
+    body: 'Frontend engineer in a team of three on the redesign of an interactive map for research teams. I designed the map’s JSON content structure, agreed its format with the backend engineer and set the conventions both frontend engineers followed, so one shared modal showed the right guidance for every block.',
     outcome: 'North Studio’s redesign received an honourable mention in Fast Company’s 2020 Innovation by Design Awards.',
     study: 'global-drug-development',
   },

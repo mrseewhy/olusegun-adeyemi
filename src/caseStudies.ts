@@ -815,9 +815,9 @@ export const globalDrugDevelopment: CaseStudyData = {
   slug: 'global-drug-development',
   path: '/case-studies/global-drug-development',
   client: 'Global Drug Development Process Map',
-  title: 'One modal, many map interactions: an interactive guide to developing medicines, built by a team of three',
-  outcome: 'Co-built the React interface and organised its content, so each click on the map opens the right guidance. North Studio’s redesign received an honourable mention in Fast Company’s 2020 Innovation by Design Awards.',
-  role: 'Frontend engineer, one of two, with a backend engineer. Remote contract with North Studio, Canada',
+  title: 'Designing the content model behind an interactive drug-development map, so one modal always shows the right guidance',
+  outcome: 'I designed the map’s JSON content structure, agreed its format with the backend engineer and set the conventions the frontend followed. North Studio’s redesign received an honourable mention in Fast Company’s 2020 Innovation by Design Awards.',
+  role: 'Frontend engineer and owner of the content structure, in a team of three. Remote contract with North Studio, Canada',
   period: 'Sep 2019 to Jan 2020',
   stack: ['React', 'Stylus', 'Figma', 'JSON content', 'Django'],
   proof: {
@@ -828,7 +828,7 @@ export const globalDrugDevelopment: CaseStudyData = {
     },
     after: {
       title: 'Every block',
-      body: 'The same modal shows the guidance for whichever block a reader clicks, across seven phases and every category of the map.',
+      body: 'A content model I designed lets that one modal show the right guidance for whichever block a reader clicks, across seven phases and every category.',
     },
   },
   links: [
@@ -843,56 +843,56 @@ export const globalDrugDevelopment: CaseStudyData = {
   },
 
   summary:
-    'The Global Drug Development Process Map helps research teams explore the stages of developing medicines and drug-delivery devices. When my teammate and I started on North Studio’s redesign, we had the Figma designs and one ready-made component, a modal. By the time we finished, that same modal showed different information depending on where someone clicked on the map. It was the most demanding interface I had built.',
+    'The Global Drug Development Process Map helps research teams explore the stages of developing medicines and drug-delivery devices. On North Studio’s redesign, the hard problem wasn’t drawing the map. It was making sure every one of its many look-alike blocks opened its own guidance in a single shared modal. I designed the content structure that made that reliable, agreed it with the backend, and set the conventions the frontend team built to.',
 
   situation: [
     'The map was created through a collaboration between the Bill & Melinda Gates Foundation and The Global Health Network. It lays out seven phases, from discovery to launch. A reader opens a category, chooses a coloured block for a phase and reads the guidance for that combination.',
-    'Two blocks can sit next to each other, look almost identical and lead to different information. So the interface had to get two things right at once: show how the information fits together, and open exactly the details the reader asked for.',
-    'I worked remotely with another frontend engineer and a backend engineer at North Studio. The two of us on the frontend turned the supplied designs into an interactive React interface.',
+    'Two blocks can sit next to each other, look almost identical and lead to different information. The design gave us one modal for all of them, so the risk was a dialog that looked exactly right while showing another block’s guidance.',
+    'I worked remotely with another frontend engineer and a backend engineer at North Studio. Alongside building the React interface with my frontend teammate, I owned how the map’s content was structured and how the interface found it.',
   ],
 
   findings: {
-    title: 'What made it hard',
-    intro: 'Most of the work wasn’t in drawing the map. It was in connecting each interaction to the right content.',
+    title: 'What the content had to get right',
+    intro: 'The interface was only as reliable as the link between each block and its content. That link had to hold across three people and a design that kept growing.',
     items: [
       {
         title: 'Many blocks that look alike',
-        body: 'Neighbouring blocks share colours and shapes. A dialog could look exactly right while showing the wrong block’s guidance, and nothing on screen would give it away.',
+        body: 'Neighbouring blocks share colours and shapes. A wrong entry in the modal would look perfectly fine, so a mistake wouldn’t show itself.',
       },
       {
-        title: 'Content in a separate place',
-        body: 'The guidance lived in JSON files inside the Django application, not in the components. Every block on the screen needed a reliable path to its own entry.',
+        title: 'Content owned by the backend',
+        body: 'The guidance lived in JSON files inside the Django application. Frontend and backend had to agree on one format, or the two sides would drift apart.',
       },
       {
-        title: 'One supplied component',
-        body: 'The modal was the only UI component we were given. Everything a reader could open had to be shown through it.',
+        title: 'A design that kept adding blocks',
+        body: 'Blocks were added as the work went on. Each new block needed a matching entry without anyone hand-checking the whole map again.',
       },
       {
-        title: 'A styling tool I hadn’t used',
-        body: 'The project used Stylus. It was my first time with it, so I learned it while working through the layouts and interactions in the designs.',
+        title: 'Two people building the interface',
+        body: 'My frontend teammate and I both wired blocks to content. Without shared conventions, we would have done it two different ways.',
       },
     ],
   },
 
   fix: {
-    title: 'How a click reaches the right details',
+    title: 'The content model I designed',
     intro:
-      'I organised the JSON content as well as building the interface, so I could see both sides of each interaction: where a reader clicks in the design, and where the matching information lives.',
+      'I designed the JSON structure, decided how entries were keyed, and agreed the format with the backend engineer. Then I set the conventions both frontend engineers followed, so every click took the same path.',
     entry: 'Reader clicks a block on the map',
-    caption: 'Every block on the map goes through the same path to the same modal.',
+    caption: 'Every block on the map reaches its content the same way, by the same key.',
     layers: [
       {
         name: 'The map in React',
-        role: 'Each block knows which category and phase it stands for, so a click says exactly what the reader asked for.',
+        role: 'Each block carries the key of its own content entry, following the conventions I set for both frontend engineers.',
       },
       {
-        name: 'JSON content in the Django app',
-        role: 'The guidance for each block, organised so the interface could find the entry for any selection.',
-        note: 'The part I organised',
+        name: 'Keyed JSON content in the Django app',
+        role: 'One entry per block, in the format I agreed with the backend engineer. Adding a block to the design meant adding one entry with its key.',
+        note: 'The structure I designed and owned',
       },
       {
         name: 'The supplied modal',
-        role: 'Shows the content for the current selection. Closing it returns the reader to the same overview, ready for the next block.',
+        role: 'Looks up the entry for the current key and shows it. Closing it returns the reader to the same overview, ready for the next block.',
       },
     ],
   },
@@ -900,27 +900,28 @@ export const globalDrugDevelopment: CaseStudyData = {
   tradeoffs: [
     {
       title: 'One modal instead of many dialogs',
-      body: 'Reusing the supplied modal across the map kept the presentation consistent and saved us building a separate dialog for each block. The cost was that the link between a selection and its content mattered as much as how the modal looked, because a mismatch would look perfectly fine.',
+      body: 'Reusing the supplied modal kept the presentation consistent and saved building a separate dialog for each block. The cost was that a wrong entry would look perfectly fine, so I made the link between each block and its content something we checked, not something we assumed.',
     },
     {
-      title: 'Learning Stylus on a live project',
-      body: 'Picking up a new styling tool mid-project slowed the first layouts. Working through the designs one interaction at a time let me learn it without holding up my teammate.',
+      title: 'Agreeing the format before building',
+      body: 'Settling the content format with the backend engineer up front took time before any block worked. It meant both sides built to the same structure, and new blocks slotted in without reworking either side.',
     },
   ],
 
   results: [
-    'Readers can open the details for one block, close the modal and carry on exploring from the same overview.',
-    'The interactive map is still publicly available.',
-    'In 2020, Fast Company gave North Studio’s redesign an honourable mention in the User Experience category of its Innovation by Design Awards.',
+    'Every block on the map opens its own guidance through one shared modal, and readers return to the same overview to keep exploring.',
+    'Frontend and backend worked to one agreed content format, and both frontend engineers wired blocks the same way.',
+    'Mismatches between a block and its content were caught through the process I put in place, instead of slipping through because the screen looked right.',
+    'In 2020, Fast Company gave North Studio’s redesign an honourable mention in the User Experience category of its Innovation by Design Awards. The interactive map is still publicly available.',
   ],
 
   // TODO: confirm these lessons in your own words.
   lessons: [
+    'Write the content format down as a shared schema from the first day, so it can be validated automatically rather than kept in people’s heads.',
     'Pair each interactive element in the design with a sample of its expected content before building out the full map.',
-    'Test a sequence of clicks across neighbouring blocks, checking that each selection replaces the previous details. That gives both frontend engineers a practical way to review the behaviour together, even when the screens look nearly identical.',
   ],
 
-  note: 'The recognition went to North Studio’s redesign as a whole, built by the team. The screenshot and walkthrough use the public map, which may have changed since my contract ended in January 2020.',
+  note: 'The recognition went to North Studio’s redesign as a whole, built by the team. The screenshot uses the public map, which may have changed since my contract ended in January 2020.',
 }
 
 /** Every case study page. Which ones are listed, and in what order, is set by `featured` in content.ts. */
