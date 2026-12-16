@@ -57,7 +57,7 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
           </PageHero>
           <div className="wrap cs-proof">
             {study.proof.kind === 'loadbar' ? (
-              <LoadBar caption="Time for the server to respond: before my changes, and the live site today">
+              <LoadBar caption="Time for the server to respond: before my changes, and the live site in December 2026">
                 {study.note && <p className="cs-footnote">{study.note}</p>}
               </LoadBar>
             ) : study.proof.kind === 'evalrun' ? (
@@ -94,10 +94,10 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
                 url={study.shot.url}
                 scrolls={study.shot.scrolls}
               />
-              {(study.shot.caption || study.shot.scrolls) && (
-                <figcaption>
-                  {study.shot.caption ?? 'Hover to scroll through the site.'}
-                </figcaption>
+              {study.shot.caption ? (
+                <figcaption>{study.shot.caption}</figcaption>
+              ) : (
+                study.shot.scrolls && <figcaption className="hover-hint">Hover to scroll through the site.</figcaption>
               )}
             </figure>
 
@@ -176,6 +176,8 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
                   <li key={r}>{r}</li>
                 ))}
               </ul>
+              {/* Load-bar and evaluation proofs show the note at the top; the before/after one has no room for it. */}
+              {study.proof.kind === 'shift' && study.note && <p className="cs-footnote">{study.note}</p>}
             </section>
 
             <section className="cs-section" aria-labelledby="cs-lessons">
@@ -191,7 +193,7 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
 
         <ContactBlock
           linkedin={linkedin}
-          title="Want the full story in an interview?"
+          title="Discuss this project"
           text="I'm happy to go deeper on any of this, including what I'd change about the architecture today."
         />
       </div>

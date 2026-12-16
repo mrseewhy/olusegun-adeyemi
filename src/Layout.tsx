@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { profile } from './content'
 import { useActiveSection } from './hooks'
 
@@ -25,15 +25,24 @@ function hrefFor(item: NavItem, page: PageKey) {
 
 function SiteNav({ page }: { page: PageKey }) {
   const [open, setOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
   const activeSection = useActiveSection(page === 'home' ? homeSections : noSections)
 
   const isActive = (item: NavItem) =>
     page === 'home' ? activeSection === item.section : item.page !== undefined && page === item.section
 
-  // Close the mobile menu with Escape or when the screen grows past the breakpoint.
+  // The toggle comes after the menu in the page, so opening the menu moves focus to its first
+  // link. Escape closes it and returns focus to the toggle. Tabbing out of the header closes it,
+  // as does the screen growing past the breakpoint.
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    headerRef.current?.querySelector<HTMLAnchorElement>('#nav-menu a')?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggleRef.current?.focus()
+    }
     const mq = window.matchMedia('(min-width: 901px)')
     const onResize = () => mq.matches && setOpen(false)
     window.addEventListener('keydown', onKey)
@@ -45,7 +54,16 @@ function SiteNav({ page }: { page: PageKey }) {
   }, [open])
 
   return (
-    <header className={`nav${open ? ' nav-open' : ''}`}>
+    <header
+      ref={headerRef}
+      className={`nav${open ? ' nav-open' : ''}`}
+      onBlur={(e) => {
+        // Only when focus lands on something else. A tap on the toggle can blur with no target
+        // (Safari doesn't focus buttons), and closing then would let the click reopen the menu.
+        const next = e.relatedTarget as Node | null
+        if (open && next && !e.currentTarget.contains(next)) setOpen(false)
+      }}
+    >
       <a className="nav-mark" href="/" onClick={() => setOpen(false)}>
         {profile.name}
       </a>
@@ -71,6 +89,7 @@ function SiteNav({ page }: { page: PageKey }) {
           Download CV
         </a>
         <button
+          ref={toggleRef}
           type="button"
           className="nav-toggle"
           aria-expanded={open}

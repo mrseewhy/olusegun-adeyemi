@@ -16,8 +16,10 @@ export const profile = {
   role: 'Software engineer, applied AI and full-stack',
   headline: 'Ten years of production software. Now building AI that is tested before it ships.',
   location: 'Lagos, Nigeria. Open to remote roles.',
+  /** Small line above the homepage headline. */
+  kicker: 'Olusegun Adeyemi, software engineer in Lagos',
   intro:
-    'I deliver production systems for healthcare, education, research and business operations: 30+ projects for clients in Africa, Europe, Australia and Canada, with teams of up to six.',
+    'I work across applied AI and full-stack development. I deliver production systems for healthcare, education, research and business operations: 30+ projects for clients in Africa, Europe, Australia and Canada, with teams of up to six.',
   cvUrl: '/Olusegun_Adeyemi_CV.pdf',
   links: [
     { label: 'GitHub', href: 'https://github.com/mrseewhy' },
@@ -27,6 +29,11 @@ export const profile = {
   email: '',
 }
 
+/** The case studies the homepage features, in order, by slug. The Work page lists them all. */
+export const featured = ['tidy-plan-managers', 'handly-ai', 'total', 'data-science-nigeria']
+
+export const workIntro = 'Client systems and independent projects, with the decisions behind them.'
+
 export type Story = {
   client: string
   role: string
@@ -34,6 +41,8 @@ export type Story = {
   title: string
   body: string
   outcome: string
+  /** Slug of the case study this entry links to, if any. */
+  study?: string
 }
 
 export const production: Story[] = [
@@ -52,6 +61,7 @@ export const production: Story[] = [
     title: 'NDIS plan-management platform',
     body: 'Digitised plan-management workflows that staff had been doing by hand, with role-based access and relational data models.',
     outcome: 'Key processes that took weeks now take minutes.',
+    study: 'tidy-plan-managers',
   },
   {
     client: 'Data Science Nigeria',
@@ -60,6 +70,7 @@ export const production: Story[] = [
     title: 'Public platforms with 100,000+ monthly visitors',
     body: 'I owned deployment, hosting, performance and production operations, strengthened security after a major attack, and built features with the programme and communications teams.',
     outcome: 'Server response went from nearly a minute to under one second through caching, an edge firewall and performance work.',
+    study: 'data-science-nigeria',
   },
   {
     client: 'North Studio, Canada',
@@ -154,7 +165,7 @@ export const projects: Project[] = [
 export const stack = [
   {
     group: 'AI',
-    items: ['Gemini API', 'Multimodal AI', 'Structured outputs', 'Evaluations', 'Model comparison', 'Agentic workflows'],
+    items: ['Gemini API', 'Multimodal AI', 'Structured outputs', 'Evaluations', 'Model comparison'],
   },
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'PHP', 'SQL'] },
   {

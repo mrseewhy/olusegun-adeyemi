@@ -155,7 +155,7 @@ export const dsn: CaseStudyData = {
     'Set a performance budget so new plugins and scripts have to justify their cost before they ship, instead of being cleaned up later.',
   ],
 
-  note: 'The “before” figure is approximate: the original test reports weren’t kept. The “today” figure is the server response time of the live site, measured in December 2026. The site has been changed by others since my work, so full page weight and load time today reflect their content, not this work.',
+  note: 'The “before” figure is approximate: the original test reports weren’t kept. The December 2026 figure is the live site’s server response time, measured then. The site has been changed by others since my work, so full page weight and load time today reflect their content, not this work.',
 }
 
 export const tidyPlan: CaseStudyData = {
@@ -290,7 +290,7 @@ export const handly: CaseStudyData = {
   path: '/case-studies/handly-ai',
   client: 'Handly',
   title: 'Adding AI triage and reply drafts to a support product, with rules the model cannot override',
-  outcome: 'AI that suggests and agents decide, checked by a 32-case evaluation that caught a privacy bug of mine before any customer saw it.',
+  outcome: 'AI that suggests and agents decide. A 32-case evaluation caught redaction removing the product’s own email address, which led the model to guess one, before release.',
   role: 'Sole engineer: product, AI features and evaluation',
   period: '',
   stack: ['Next.js', 'TypeScript', 'Gemini API', 'Zod', 'PostgreSQL full-text search', 'Drizzle', 'Node test runner'],
@@ -534,7 +534,7 @@ export const confluence: CaseStudyData = {
     'Two edits to the same paragraph now merge instead of one replacing the other, and a genuine clash asks the writer instead of guessing.',
     'Edits made offline survive and sync later; a conflicting offline save stops and asks rather than overwriting someone else’s work.',
     '357 unit tests and 34 Playwright end-to-end tests, plus database scripts that check each access rule, including tests checked against the old code to confirm they catch the bugs they guard.',
-    'Before opening it up to reviewers I audited what a signed-in stranger could reach, and closed three holes: demo logins published in the repository, a profile rule that let any user change their own role, and private notes inside a public folder that any signed-in user could read. All three are fixed on production with no sign of misuse.',
+    'Before opening it up to reviewers I audited what a signed-in stranger could reach, and closed three holes: demo logins published in the repository, a profile rule that let any user change their own role, and private notes inside a public folder that any signed-in user could read. All three are fixed on production.',
   ],
 
   // TODO: confirm these lessons in your own words.
@@ -549,8 +549,8 @@ export const farmhack: CaseStudyData = {
   slug: 'farmhackai',
   path: '/case-studies/farmhackai',
   client: 'FarmHackAI',
-  title: 'Making AI crop advice safe to trust when there is no expert to check every answer',
-  outcome: 'A 38-case evaluation harness found four real bugs before farmers did, and two models passed every safety check.',
+  title: 'Testing AI crop advice in four languages when there is no expert to check every answer',
+  outcome: 'Two models tested on 38 synthetic cases each, across four languages. Both passed the defined behaviour checks. Diagnostic accuracy still needs expert review.',
   role: 'Sole engineer: product, AI pipeline and evaluation',
   period: '',
   stack: ['Next.js', 'TypeScript', 'Gemini API', 'Zod', 'PostgreSQL with Drizzle', 'Cloudinary', 'Node test runner'],
@@ -665,7 +665,7 @@ export const farmhack: CaseStudyData = {
 
   results: [
     'All 38 test cases passed on both models compared. Their uncertainty ratings agreed on 36 of 38, and where they differed, the model I chose was the more cautious one.',
-    'Testing found four real bugs before any farmer did: two in the safety layer, one in the feedback form and one in photo handling on the live site.',
+    'Testing found four bugs: two in the safety layer, one in the feedback form and one in photo handling on the live site.',
     'The worst was the safety layer breaking its own output. A note saying how many items had been filtered contained a number, the “no numbers” rule caught it, and every Yoruba, Hausa and Igbo answer collapsed into English.',
     'Live photo assessments were timing out after 20 seconds. I raised the limit to 30 seconds per attempt within a 55-second total, and the same request then completed in 4.5 seconds.',
     'Deployed and working end to end, in four languages, with 118 unit tests and 7 end-to-end tests. A few people have tried it informally.',
@@ -678,7 +678,7 @@ export const farmhack: CaseStudyData = {
     'Next is expert review of the guidance and a small set of expert-labelled photos. Only then can the tool claim anything about diagnosis.',
   ],
 
-  note: 'Results are from synthetic test cases. They show safe behaviour, not diagnostic accuracy.',
+  note: 'Results are from synthetic test cases. They test behaviour, not diagnostic accuracy, which still needs expert review.',
 }
 
 export const total: CaseStudyData = {
@@ -810,4 +810,4 @@ export const total: CaseStudyData = {
 }
 
 /** Every case study, in the order the homepage lists them. Add new ones here. */
-export const caseStudies: CaseStudyData[] = [farmhack, handly, confluence, total, tidyPlan, dsn]
+export const caseStudies: CaseStudyData[] = [tidyPlan, handly, total, dsn, confluence, farmhack]

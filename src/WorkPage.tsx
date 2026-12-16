@@ -32,7 +32,7 @@ export default function WorkPage() {
         <div className="wrap">
           <header className="head">
             <h2 id="cases-title">Case studies</h2>
-            <p>Written up in full: the problem, what I built, and what each decision cost.</p>
+            <p>Written up in full: the problem, what I built, and the decisions behind it.</p>
           </header>
           <ul className="cases">
             {caseStudies.map((c, i) => (

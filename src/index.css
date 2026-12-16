@@ -700,6 +700,7 @@ body {
 .loadbar-label {
   color: var(--on-dark-muted);
   font-size: 0.95rem;
+  white-space: nowrap;
 }
 
 .loadbar-value {
@@ -894,7 +895,8 @@ body {
 
 /* Touch screens have no hover: scroll through once when the project comes into view */
 @media (hover: none) {
-  .frame-hint {
+  .frame-hint,
+  .hover-hint {
     display: none;
   }
 
@@ -1418,6 +1420,10 @@ body {
   font-size: 0.9rem;
 }
 
+.light .cs-footnote {
+  color: var(--on-light-muted);
+}
+
 .cs-grid {
   display: grid;
   gap: clamp(3rem, 7vw, 4.5rem);
@@ -1821,7 +1827,7 @@ body {
   }
 
   .loadbar-row {
-    grid-template-columns: 3.5rem 1fr 3rem;
+    grid-template-columns: 4.25rem 1fr 3rem;
     gap: 0.6rem;
   }
 }

@@ -2,15 +2,18 @@ import { AdireCloth } from './Adire'
 import portrait from './assets/olusegun.jpg'
 import { caseStudies } from './caseStudies'
 import { CaseRow, ContactBlock, SectionHead } from './components'
-import { earlier, production, profile, stack } from './content'
+import { earlier, featured, production, profile, stack, workIntro } from './content'
 import { useScrollProgress } from './hooks'
 import { Layout } from './Layout'
 
-/** How many case studies the homepage previews before "See all work". */
-const PREVIEW = 4
+const bySlug = (slug?: string) => caseStudies.find((c) => c.slug === slug)
 
-/** The case study for a timeline entry, matched on the client name. */
-const caseFor = (client: string) => caseStudies.find((c) => client.startsWith(c.client))
+/** The featured case studies, in the order content.ts lists them. */
+const featuredStudies = featured.map((slug) => {
+  const study = bySlug(slug)
+  if (!study) throw new Error(`featured: no case study with slug "${slug}"`)
+  return study
+})
 
 const linkedin = profile.links.find((l) => l.label === 'LinkedIn')?.href
 
@@ -21,9 +24,9 @@ export default function App() {
       <div className="dark" id="top">
         <section className="hero wrap">
           <div className="hero-copy">
-            <p className="hero-who">{profile.name}, software engineer in Lagos</p>
+            <p className="hero-who">{profile.kicker}</p>
             <h1 className="hero-title">{profile.headline}</h1>
-            <p className="hero-sub">I work across applied AI and full-stack development. {profile.intro}</p>
+            <p className="hero-sub">{profile.intro}</p>
             <div className="actions">
               <a className="btn btn-gold" href={profile.cvUrl} download>
                 Download CV
@@ -47,11 +50,11 @@ export default function App() {
           <SectionHead
             id="work-title"
             title="Selected work"
-            intro="Real systems for real clients, written up in full: what I found, what I built and what it cost."
+            intro={workIntro}
             more={{ href: '/work', label: 'See all work' }}
           />
           <ul className="cases">
-            {caseStudies.slice(0, PREVIEW).map((c, i) => (
+            {featuredStudies.map((c, i) => (
               <CaseRow key={c.slug} c={c} index={i} />
             ))}
           </ul>
@@ -66,10 +69,10 @@ export default function App() {
           </header>
           <ol className="timeline" ref={timelineRef}>
             {production.map((s) => {
-              const study = caseFor(s.client)
+              const study = bySlug(s.study)
               return (
                 <li key={s.client} className="tl-item">
-                  <p className="tl-period">{s.period || 'Bigyard client'}</p>
+                  <p className="tl-period">{s.period}</p>
                   <div className="tl-body">
                     <p className="tl-org">
                       <strong>{s.client}</strong> <span>{s.role}</span>

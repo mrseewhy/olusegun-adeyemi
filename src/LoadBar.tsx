@@ -43,7 +43,7 @@ export function LoadBar({ caption = DEFAULT_CAPTION, children }: { caption?: str
         </span>
       </div>
       <div className="loadbar-row">
-        <span className="loadbar-label">Today</span>
+        <span className="loadbar-label">Dec 2026</span>
         <div className="loadbar-track">
           <div className="loadbar-fill loadbar-after" />
         </div>
