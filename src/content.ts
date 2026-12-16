@@ -77,7 +77,7 @@ export const production: Story[] = [
     role: 'Software engineer, remote contract',
     period: 'Sep 2019 to Jan 2020',
     title: 'Global Drug Development Process Map',
-    body: 'Frontend engineer in a team of three on the redesign of an interactive map for research teams. I designed the map’s JSON content structure, agreed its format with the backend engineer and set the conventions both frontend engineers followed, so one shared modal showed the right guidance for every block.',
+    body: 'Frontend engineer in a team of three on the redesign of an interactive map for research teams. I designed the map’s JSON content structure, agreed its format with the backend engineer and set a naming scheme both frontend engineers followed, tying every block to its entry so one shared modal showed the right guidance for every block.',
     outcome: 'North Studio’s redesign received an honourable mention in Fast Company’s 2020 Innovation by Design Awards.',
     study: 'global-drug-development',
   },

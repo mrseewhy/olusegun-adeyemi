@@ -816,7 +816,7 @@ export const globalDrugDevelopment: CaseStudyData = {
   path: '/case-studies/global-drug-development',
   client: 'Global Drug Development Process Map',
   title: 'Designing the content model behind an interactive drug-development map, so one modal always shows the right guidance',
-  outcome: 'I designed the map’s JSON content structure, agreed its format with the backend engineer and set the conventions the frontend followed. North Studio’s redesign received an honourable mention in Fast Company’s 2020 Innovation by Design Awards.',
+  outcome: 'I designed the map’s JSON content structure, agreed its format with the backend engineer and set the naming scheme the frontend followed. North Studio’s redesign received an honourable mention in Fast Company’s 2020 Innovation by Design Awards.',
   role: 'Frontend engineer and owner of the content structure, in a team of three. Remote contract with North Studio, Canada',
   period: 'Sep 2019 to Jan 2020',
   stack: ['React', 'Stylus', 'Figma', 'JSON content', 'Django'],
@@ -843,7 +843,7 @@ export const globalDrugDevelopment: CaseStudyData = {
   },
 
   summary:
-    'The Global Drug Development Process Map helps research teams explore the stages of developing medicines and drug-delivery devices. On North Studio’s redesign, the hard problem wasn’t drawing the map. It was making sure every one of its many look-alike blocks opened its own guidance in a single shared modal. I designed the content structure that made that reliable, agreed it with the backend, and set the conventions the frontend team built to.',
+    'The Global Drug Development Process Map helps research teams explore the stages of developing medicines and drug-delivery devices. On North Studio’s redesign, the hard problem wasn’t drawing the map. It was making sure every one of its many look-alike blocks opened its own guidance in a single shared modal. I designed the content structure that made that reliable, agreed it with the backend, and set the naming scheme the frontend team built to.',
 
   situation: [
     'The map was created through a collaboration between the Bill & Melinda Gates Foundation and The Global Health Network. It lays out seven phases, from discovery to launch. A reader opens a category, chooses a coloured block for a phase and reads the guidance for that combination.',
@@ -869,7 +869,7 @@ export const globalDrugDevelopment: CaseStudyData = {
       },
       {
         title: 'Two people building the interface',
-        body: 'My frontend teammate and I both wired blocks to content. Without shared conventions, we would have done it two different ways.',
+        body: 'My frontend teammate and I both wired blocks to content. Without a shared naming scheme, we would have done it two different ways.',
       },
     ],
   },
@@ -877,13 +877,13 @@ export const globalDrugDevelopment: CaseStudyData = {
   fix: {
     title: 'The content model I designed',
     intro:
-      'I designed the JSON structure, decided how entries were keyed, and agreed the format with the backend engineer. Then I set the conventions both frontend engineers followed, so every click took the same path.',
+      'I designed the JSON structure, decided how entries were keyed, and agreed the format with the backend engineer. Then I set a naming scheme both frontend engineers followed, tying every block to its entry, so every click took the same path.',
     entry: 'Reader clicks a block on the map',
     caption: 'Every block on the map reaches its content the same way, by the same key.',
     layers: [
       {
         name: 'The map in React',
-        role: 'Each block carries the key of its own content entry, following the conventions I set for both frontend engineers.',
+        role: 'Each block is named to match its own content entry, following the naming scheme I set for both frontend engineers.',
       },
       {
         name: 'Keyed JSON content in the Django app',
@@ -900,7 +900,7 @@ export const globalDrugDevelopment: CaseStudyData = {
   tradeoffs: [
     {
       title: 'One modal instead of many dialogs',
-      body: 'Reusing the supplied modal kept the presentation consistent and saved building a separate dialog for each block. The cost was that a wrong entry would look perfectly fine, so I made the link between each block and its content something we checked, not something we assumed.',
+      body: 'Reusing the supplied modal kept the presentation consistent and saved building a separate dialog for each block. The cost was that a wrong entry would look perfectly fine, so I introduced a naming scheme that tied each block to its content entry. A mismatch stood out in the code instead of hiding behind a modal that looked right.',
     },
     {
       title: 'Agreeing the format before building',
@@ -910,8 +910,8 @@ export const globalDrugDevelopment: CaseStudyData = {
 
   results: [
     'Every block on the map opens its own guidance through one shared modal, and readers return to the same overview to keep exploring.',
-    'Frontend and backend worked to one agreed content format, and both frontend engineers wired blocks the same way.',
-    'Mismatches between a block and its content were caught through the process I put in place, instead of slipping through because the screen looked right.',
+    'Frontend and backend worked to one agreed content format, and both frontend engineers wired blocks the same way, by the same names.',
+    'My naming scheme made mismatches between a block and its content easy to spot, instead of letting them slip through because the screen looked right.',
     'In 2020, Fast Company gave North Studio’s redesign an honourable mention in the User Experience category of its Innovation by Design Awards. The interactive map is still publicly available.',
   ],
 
