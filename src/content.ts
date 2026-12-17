@@ -15,11 +15,11 @@ import tabhse from './assets/shots/tabhse-full.jpg'
 
 export const profile = {
   name: 'Olusegun Adeyemi',
-  role: 'Software engineer, applied AI and full-stack',
+  role: 'Lead software engineer, full-stack and applied AI',
   headline: 'I lead teams and build full‑stack products.',
   location: 'Lagos, Nigeria. Open to remote roles.',
   /** Small line above the homepage headline. */
-  kicker: 'Software engineer · Lagos, Nigeria',
+  kicker: 'Lead software engineer · Lagos, Nigeria',
   intro:
     'Over 10 years, I’ve delivered 30+ projects across five countries and led teams of up to six. For Handly, I built AI tools for support agents and tested ticket triage and reply drafts across 32 cases.',
   cvUrl: '/Olusegun_Adeyemi_CV.pdf',

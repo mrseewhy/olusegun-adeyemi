@@ -18,8 +18,8 @@ export const studies = {
 
 export const pages = [
   {
-    path: '/', slug: 'home', title: `${name} · Software engineer`,
-    description: 'Full-stack software engineer in Lagos. Ten years in production software, 30+ projects across five countries and recent work in applied AI.',
+    path: '/', slug: 'home', title: `${name} · Lead software engineer`,
+    description: 'Lead full-stack software engineer in Lagos. Ten years in production software, 30+ projects across five countries and recent work in applied AI.',
   },
   {
     path: '/work', slug: 'work', title: `Work · ${name}`,
