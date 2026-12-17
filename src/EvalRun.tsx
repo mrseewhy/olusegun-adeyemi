@@ -8,29 +8,20 @@ import { useInView } from './hooks'
 export function EvalRun({
   caption,
   groups,
-  runs,
   note,
 }: {
   caption: string
   /** `failed` cases are drawn last in their group, as open squares. */
   groups: { label: string; count: number; failed?: number }[]
-  runs: string[]
   note?: string
 }) {
   const [ref, seen] = useInView<HTMLElement>(0.4)
-  const total = groups.reduce((n, g) => n + g.count, 0)
-  const failed = groups.reduce((n, g) => n + (g.failed ?? 0), 0)
   // Where each group's squares start in the overall fill order.
   const starts = groups.map((_, gi) => groups.slice(0, gi).reduce((n, g) => n + g.count, 0))
 
   return (
     <figure ref={ref} className={`evalrun${seen ? ' run' : ''}`}>
-      <figcaption className="evalrun-head">
-        <span className="evalrun-score">
-          {total - failed}/{total}
-        </span>
-        <span className="evalrun-caption">{caption}</span>
-      </figcaption>
+      <figcaption className="evalrun-head">{caption}</figcaption>
 
       <ol className="evalrun-groups">
         {groups.map((g, gi) => (
@@ -51,11 +42,6 @@ export function EvalRun({
         ))}
       </ol>
 
-      <ul className="evalrun-runs">
-        {runs.map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-      </ul>
       {note && <p className="cs-footnote">{note}</p>}
     </figure>
   )

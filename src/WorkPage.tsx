@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
-import { caseStudies, featuredStudies } from './caseStudies'
-import { CaseRow, ClientCard, ContactBlock, ProjectRow } from './components'
+import { Link } from 'react-router'
+import { caseStudies } from './caseStudies'
+import { ClientCard, ContactBlock, ProjectRow } from './components'
 import { clientWork, profile, projectCategories, projects } from './content'
 import { Layout, PageHero } from './Layout'
 
@@ -14,29 +14,29 @@ const groups = projectCategories
   .filter((g) => g.items.length > 0)
 
 export default function WorkPage() {
-  useEffect(() => {
-    document.title = `Work · ${profile.name}`
-  }, [])
-
   return (
     <Layout page="work">
       <div className="dark">
-        <PageHero
-          back={{ href: '/', label: 'Back to home' }}
-          title="Work"
-          description="Production systems for real clients, products I built myself, and the decisions behind them."
-        />
+        <PageHero back={{ href: '/', label: 'Back to home' }} title="Work">
+          <nav className="jump-links" aria-label="On this page">
+            <a href="#cases-title">{caseStudies.length} case studies ↓</a>
+            <a href="#clients-title">{clientWork.length} client platforms ↓</a>
+          </nav>
+        </PageHero>
       </div>
 
-      <section className="light" aria-labelledby="cases-title">
+      <section className="light directory" aria-labelledby="cases-title">
         <div className="wrap">
-          <header className="head">
-            <h2 id="cases-title">Case studies</h2>
-            <p>Written up in full: the problem, what I built, and the decisions behind it.</p>
-          </header>
-          <ul className="cases">
-            {featuredStudies.map((c, i) => (
-              <CaseRow key={c.slug} c={c} index={i} />
+          <h2 id="cases-title">Case studies</h2>
+          <ul>
+            {caseStudies.map((study) => (
+              <li key={study.slug}>
+                <Link to={study.path}>
+                  <strong>{study.client}</strong>
+                  <span>{study.headline}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
             ))}
           </ul>
         </div>

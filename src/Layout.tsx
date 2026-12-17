@@ -96,8 +96,9 @@ function SiteNav({ page }: { page: PageKey }) {
       </nav>
 
       <div className="nav-actions">
-        <a className="btn btn-gold btn-sm" href={profile.cvUrl} download>
-          Download CV
+        <a className="btn btn-gold btn-sm" href={profile.cvUrl} download aria-label="Download CV">
+          <span className="cv-full">Download CV</span>
+          <span className="cv-short">CV ↓</span>
         </a>
         <button
           ref={toggleRef}
@@ -124,22 +125,27 @@ export function PageHero({
   description,
   label,
   children,
+  aside,
 }: {
   back: { href: string; label: string }
   title: string
   description?: string
   label?: string
+  aside?: React.ReactNode
   children?: React.ReactNode
 }) {
   return (
     <header className="page-hero wrap">
-      <Link className="page-back" to={back.href}>
-        {back.label}
-      </Link>
-      {label && <p className="page-label">{label}</p>}
-      <h1 className="page-title">{title}</h1>
-      {description && <p className="page-desc">{description}</p>}
-      {children}
+      <div>
+        <Link className="page-back" to={back.href}>
+          {back.label}
+        </Link>
+        {label && <p className="page-label">{label}</p>}
+        <h1 className="page-title">{title}</h1>
+        {description && <p className="page-desc">{description}</p>}
+        {children}
+      </div>
+      {aside}
     </header>
   )
 }

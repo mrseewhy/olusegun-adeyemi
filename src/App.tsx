@@ -1,23 +1,18 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { AdireCloth } from './Adire'
 import portrait from './assets/olusegun.jpg'
 import { caseStudies, featuredStudies } from './caseStudies'
 import { CaseRow, ContactBlock, SectionHead } from './components'
-import { earlier, production, profile, stack, workIntro } from './content'
+import { earlier, production, profile, stack } from './content'
 import { useScrollProgress } from './hooks'
 import { Layout } from './Layout'
 
 const bySlug = (slug?: string) => caseStudies.find((c) => c.slug === slug)
-
-
+const github = profile.links.find((l) => l.label === 'GitHub')?.href
 const linkedin = profile.links.find((l) => l.label === 'LinkedIn')?.href
 
 export default function App() {
   const timelineRef = useScrollProgress<HTMLOListElement>()
-  useEffect(() => {
-    document.title = `${profile.name} · Software engineer`
-  }, [])
   return (
     <Layout page="home">
       <div className="dark" id="top">
@@ -27,14 +22,10 @@ export default function App() {
             <h1 className="hero-title">{profile.headline}</h1>
             <p className="hero-sub">{profile.intro}</p>
             <div className="actions">
-              <a className="btn btn-gold" href={profile.cvUrl} download>
-                Download CV
-              </a>
-              <Link className="btn btn-line-light" to="/work">
-                See my work
-              </Link>
+              <a className="btn btn-gold" href="#work">See selected work ↓</a>
+              <a className="btn btn-line-light" href={github} target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
-            <p className="hero-avail">Open to remote roles.</p>
+            <p className="hero-avail">Open to remote roles</p>
           </div>
 
           <figure className="portrait">
@@ -49,8 +40,7 @@ export default function App() {
           <SectionHead
             id="work-title"
             title="Selected work"
-            intro={workIntro}
-            more={{ href: '/work', label: 'See all work' }}
+            more={{ href: '/work', label: 'All work →' }}
           />
           <ul className="cases">
             {featuredStudies.map((c, i) => (

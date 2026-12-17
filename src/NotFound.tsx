@@ -1,15 +1,9 @@
 import { Link } from 'react-router'
-import { useEffect } from 'react'
 import { caseStudies } from './caseStudies'
-import { profile } from './content'
 import { Layout, PageHero } from './Layout'
 
 /** Shown for any address the site doesn't have, so a wrong link says so instead of quietly showing the homepage. */
 export default function NotFound({ path }: { path: string }) {
-  useEffect(() => {
-    document.title = `Page not found · ${profile.name}`
-  }, [])
-
   return (
     <Layout page="notfound">
       <div className="dark">

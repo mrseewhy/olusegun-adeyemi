@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import type { CaseStudyData } from './caseStudies'
 import { profile } from './content'
 import { EvalRun } from './EvalRun'
@@ -9,9 +8,9 @@ import { Layout, PageHero } from './Layout'
 const linkedin = profile.links.find((l) => l.label === 'LinkedIn')?.href
 
 export default function CaseStudy({ study }: { study: CaseStudyData }) {
-  useEffect(() => {
-    document.title = `${study.client} case study · ${profile.name}`
-  }, [study.client])
+  const { proof } = study
+  const total = proof.kind === 'evalrun' ? proof.groups.reduce((n, g) => n + g.count, 0) : 0
+  const failed = proof.kind === 'evalrun' ? proof.groups.reduce((n, g) => n + (g.failed ?? 0), 0) : 0
 
   return (
     <Layout page="work">
@@ -22,30 +21,33 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
             label="Case study"
             title={study.client}
             description={study.title}
+            aside={
+              <section className="evidence" aria-label="Project outcome">
+                {proof.kind === 'evalrun' ? (
+                  <>
+                    <h2>{total - failed} of {total} passed</h2>
+                    <p>{study.highlight}<br />{proof.runs.join(' · ')}</p>
+                  </>
+                ) : (
+                  <h2>{study.highlight}</h2>
+                )}
+                <h3>{study.takeaway.title}</h3>
+                <p>{study.takeaway.body}</p>
+                {study.credentials && (
+                  <ul className="creds creds-hero">
+                    {study.credentials.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                )}
+                <nav className="jump-links" aria-label="On this page">
+                  <a href="#cs-fix">How it works ↓</a>
+                  <a href="#cs-results">Results ↓</a>
+                </nav>
+              </section>
+            }
           >
-            {study.credentials && (
-              <ul className="creds creds-hero">
-                {study.credentials.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            )}
-            <dl className="cs-meta">
-              <div>
-                <dt>My role</dt>
-                <dd>{study.role}</dd>
-              </div>
-              {study.period && (
-                <div>
-                  <dt>When</dt>
-                  <dd>{study.period}</dd>
-                </div>
-              )}
-              <div>
-                <dt>Stack</dt>
-                <dd>{study.stack.join(', ')}</dd>
-              </div>
-            </dl>
+            <p className="cs-role">{study.role}{study.period && ` · ${study.period}`}</p>
             {study.links && (
               <div className="actions cs-links">
                 {study.links.map((l, i) => (
@@ -71,7 +73,6 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
               <EvalRun
                 caption={study.proof.caption}
                 groups={study.proof.groups}
-                runs={study.proof.runs}
                 note={study.note}
               />
             ) : (
@@ -94,6 +95,7 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
 
         <article className="light cs-body">
           <div className="wrap cs-grid">
+            <p className="cs-stack"><strong>Stack</strong> {study.stack.join(', ')}</p>
             <figure className="cs-shot">
               <BrowserFrame
                 src={study.shot.src}

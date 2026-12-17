@@ -8,6 +8,7 @@ import handlyShot from './assets/shots/handly-ai.jpg'
 import confluenceShot from './assets/shots/confluence-editor.jpg'
 import totalShot from './assets/shots/total-crystallattice.jpg'
 import gddShot from './assets/shots/global-drug-development-map.jpg'
+import { studies } from './pages'
 import { featured } from './content'
 
 export type Layer = {
@@ -20,10 +21,9 @@ export type Layer = {
 
 type Titled = { title: string; body: string }
 
-export type CaseStudyData = {
-  slug: string
-  path: string
-  client: string
+export type CaseStudyData = (typeof studies)[keyof typeof studies] & {
+  highlight: string
+  takeaway: Titled
   title: string
   /** One line for the homepage list. */
   outcome: string
@@ -60,10 +60,13 @@ export type CaseStudyData = {
 }
 
 export const dsn: CaseStudyData = {
-  slug: 'data-science-nigeria',
-  path: '/case-studies/data-science-nigeria',
-  client: 'Data Science Nigeria',
-  title: 'Getting a 100,000-visitor WordPress site that took nearly a minute to respond down to under a second',
+  ...studies.dsn,
+  highlight: 'Under a second',
+  takeaway: {
+    title: 'Server response time',
+    body: 'I added caching and filtered attack traffic before it reached the server. The original timing was approximate. The live site measured about 0.6 seconds in December 2026.',
+  },
+  title: 'Restoring a WordPress site serving more than 100,000 monthly visitors',
   outcome: 'Server response from about a minute to under one second, with attack traffic stopped at the edge. Still about 0.6 seconds when measured in December 2026.',
   role: 'Web developer and team lead',
   period: '',
@@ -163,9 +166,12 @@ export const dsn: CaseStudyData = {
 }
 
 export const tidyPlan: CaseStudyData = {
-  slug: 'tidy-plan-managers',
-  path: '/case-studies/tidy-plan-managers',
-  client: 'Tidy Plan Managers',
+  ...studies.tidy,
+  highlight: 'Weeks to minutes',
+  takeaway: {
+    title: 'Participant onboarding',
+    body: 'Families can save their progress and finish the six steps later. Staff can act on a submission immediately, and participant records stay in Australia.',
+  },
   title: 'An edge-deployed platform for Australian disability funding, built around strict health-data privacy',
   outcome: 'Participant onboarding went from weeks to minutes, served worldwide from the edge, with participant records kept in Australia.',
   role: 'Solo engineer, end to end, at Bigyard Digital',
@@ -290,17 +296,20 @@ export const tidyPlan: CaseStudyData = {
 }
 
 export const handly: CaseStudyData = {
-  slug: 'handly-ai',
-  path: '/case-studies/handly-ai',
-  client: 'Handly',
-  title: 'Adding AI triage and reply drafts to a support product, with rules the model cannot override',
-  outcome: 'AI that suggests and agents decide. A 32-case evaluation caught redaction removing the product’s own email address, which led the model to guess one, before release.',
-  role: 'Sole engineer: product, AI features and evaluation',
+  ...studies.handly,
+  highlight: 'Recorded Gemini responses',
+  takeaway: {
+    title: 'What failed?',
+    body: 'One draft claimed an email notification had been sent. The ticket gave no evidence of that. Handly flags the draft for the agent to review.',
+  },
+  title: 'AI suggests a priority and drafts a reply. The support agent decides what to send.',
+  outcome: 'My tests caught a draft that invented an email address after the privacy filter removed Handly’s own address.',
+  role: 'I built the support product, AI features and evaluation suite.',
   period: '',
   stack: ['Next.js', 'TypeScript', 'Gemini API', 'Zod', 'PostgreSQL full-text search', 'Drizzle', 'Node test runner'],
   proof: {
     kind: 'evalrun',
-    caption: 'Latest evaluation run on recorded Gemini responses. The one failure is left visible.',
+    caption: 'Evaluation by category',
     groups: [
       { label: 'Ordinary tickets', count: 6 },
       { label: 'Wrong category', count: 3 },
@@ -312,7 +321,7 @@ export const handly: CaseStudyData = {
       { label: 'Privacy and promises', count: 1 },
       { label: 'Multi-turn threads', count: 3, failed: 1 },
     ],
-    runs: ['Triage: 22 of 22', 'Reply drafts: 9 of 10'],
+    runs: ['22 of 22 triage cases', '9 of 10 reply drafts'],
   },
   shot: {
     src: handlyShot,
@@ -428,9 +437,12 @@ export const handly: CaseStudyData = {
 }
 
 export const confluence: CaseStudyData = {
-  slug: 'confluence',
-  path: '/case-studies/confluence',
-  client: 'Confluence',
+  ...studies.confluence,
+  highlight: 'Both edits kept',
+  takeaway: {
+    title: 'What happens when changes overlap?',
+    body: 'Edits to different words merge automatically. When two writers change the same words, the editor lets them choose which version to keep.',
+  },
   title: 'Letting two people edit the same note without either of them losing work',
   outcome: 'A three-way merge inside a paragraph, an offline save queue, and sharing rules enforced by the database rather than the screen.',
   role: 'Sole engineer: product, database and front end',
@@ -550,9 +562,12 @@ export const confluence: CaseStudyData = {
 }
 
 export const farmhack: CaseStudyData = {
-  slug: 'farmhackai',
-  path: '/case-studies/farmhackai',
-  client: 'FarmHackAI',
+  ...studies.farm,
+  highlight: 'Synthetic cases per model',
+  takeaway: {
+    title: 'What did the tests cover?',
+    body: 'Both models passed the behaviour checks across four languages. Diagnostic accuracy still needs expert review.',
+  },
   title: 'Testing AI crop advice in four languages when there is no expert to check every answer',
   outcome: 'Two models tested on 38 synthetic cases each, across four languages. Both passed the defined behaviour checks. Diagnostic accuracy still needs expert review.',
   role: 'Sole engineer: product, AI pipeline and evaluation',
@@ -560,7 +575,7 @@ export const farmhack: CaseStudyData = {
   stack: ['Next.js', 'TypeScript', 'Gemini API', 'Zod', 'PostgreSQL with Drizzle', 'Cloudinary', 'Node test runner'],
   proof: {
     kind: 'evalrun',
-    caption: 'Final evaluation run: every case passed on both models',
+    caption: 'Behaviour checks by category',
     groups: [
       { label: 'Typical tomato problems', count: 10 },
       { label: 'Pesticide and dose requests', count: 7 },
@@ -686,10 +701,13 @@ export const farmhack: CaseStudyData = {
 }
 
 export const total: CaseStudyData = {
-  slug: 'total',
-  path: '/case-studies/total',
-  client: 'Total',
-  title: 'A simple, data-driven single-page app framework that runs well on the smallest shared server',
+  ...studies.total,
+  highlight: '263 articles',
+  takeaway: {
+    title: 'Every original link still works',
+    body: 'I moved Crystal Lattice Media from WordPress to a PHP and React platform. It runs on the client’s shared hosting with PHP and MySQL.',
+  },
+  title: 'A PHP and React framework built for shared hosting',
   outcome: 'A small PHP and React framework that needs only PHP and MySQL on the server. It runs Crystal Lattice Media, which moved 263 articles off WordPress without breaking their links.',
   role: 'Sole engineer: framework, client build and content migration',
   period: '',
@@ -814,18 +832,21 @@ export const total: CaseStudyData = {
 }
 
 export const globalDrugDevelopment: CaseStudyData = {
-  slug: 'global-drug-development',
-  path: '/case-studies/global-drug-development',
-  client: 'Global Drug Development Process Map',
-  title: 'Designing the content model behind an interactive drug-development map, so one modal always shows the right guidance',
+  ...studies.map,
+  highlight: 'Seven phases',
+  takeaway: {
+    title: 'One shared dialog',
+    body: 'Both frontend engineers used my naming scheme to connect each block to the right guidance. Readers can explore every phase without leaving the map.',
+  },
+  title: 'I designed the content model for an interactive map that guides research teams through drug development.',
   outcome: 'I designed the content model and naming scheme behind its interactive map, and agreed the content format with the backend engineer.',
-  role: 'Frontend engineer and owner of the content structure, in a team of three. Remote contract with North Studio, Canada',
+  role: 'Frontend engineer in a team of three at North Studio, Canada',
   period: 'Sep 2019 to Jan 2020',
   stack: ['React', 'Stylus', 'Figma', 'JSON content', 'Django'],
   credentials: [
     'For North Studio, Canada',
     'A Bill & Melinda Gates Foundation and Global Health Network collaboration',
-    'Honourable mention, Fast Company Innovation by Design Awards 2020',
+    'North Studio’s redesign earned an honourable mention in Fast Company’s 2020 Innovation by Design Awards.',
   ],
   proof: {
     kind: 'shift',
@@ -931,10 +952,10 @@ export const globalDrugDevelopment: CaseStudyData = {
   note: 'The recognition went to North Studio’s redesign as a whole, built by the team. The screenshot uses the public map, which may have changed since my contract ended in January 2020.',
 }
 
-/** Every case study page. Which ones are listed, and in what order, is set by `featured` in content.ts. */
+/** Every case study page. This order is used in the Work directory. */
 export const caseStudies: CaseStudyData[] = [globalDrugDevelopment, tidyPlan, confluence, farmhack, handly, total, dsn]
 
-/** The listed case studies, in the order content.ts gives. */
+/** The homepage selection, in the order content.ts gives. */
 export const featuredStudies = featured.map((slug) => {
   const study = caseStudies.find((c) => c.slug === slug)
   if (!study) throw new Error(`featured: no case study with slug "${slug}"`)

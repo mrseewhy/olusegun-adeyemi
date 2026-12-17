@@ -99,7 +99,7 @@ export function CaseRow({ c, index }: { c: CaseStudyData; index: number }) {
   const [ref, seen] = useInView<HTMLLIElement>(0.35)
   return (
     <li ref={ref} className={seen ? 'seen' : undefined}>
-      <Link className={`case${index % 2 === 1 ? ' case-flip' : ''}`} to={c.path}>
+      <Link className={`case${index % 2 === 1 ? ' case-flip' : ''}`} to={c.path} aria-label={`Read the ${c.client} case study`}>
         <div className="case-media">
           <BrowserFrame src={c.shot.src} alt={`${c.client} website`} url={c.shot.url} scrolls={c.shot.scrolls} />
           {c.shot.caption && <p className="case-shot-note">{c.shot.caption}</p>}
@@ -108,7 +108,7 @@ export function CaseRow({ c, index }: { c: CaseStudyData; index: number }) {
           <p className="case-client">
             {c.period ? `${c.client}, ${c.period}` : c.client}
           </p>
-          <h3 className="case-title">{c.title}</h3>
+          <h3 className="case-title">{c.headline}</h3>
           {c.credentials && (
             <ul className="creds">
               {c.credentials.map((t) => (
@@ -159,19 +159,14 @@ export function ContactBlock({ linkedin, title, text }: { linkedin?: string; tit
       </div>
       <div className="wrap contact-inner">
         <h2 id="contact-title">{title ?? 'Hiring for a full-stack or applied AI role?'}</h2>
-        <p>{text ?? "I'm available for remote roles. LinkedIn is the fastest way to reach me."}</p>
+        <p>{text ?? "I'm available for remote roles. Reach me by email or on LinkedIn."}</p>
         <div className="actions">
           <a className="btn btn-gold" href={linkedin} target="_blank" rel="noreferrer">
             Message me on LinkedIn
           </a>
-          <a className="btn btn-line-light" href={profile.cvUrl} download>
-            Download CV
+          <a className="btn btn-line-light" href={`mailto:${profile.email}`}>
+            {profile.email}
           </a>
-          {profile.email && (
-            <a className="btn btn-line-light" href={`mailto:${profile.email}`}>
-              Email me
-            </a>
-          )}
         </div>
       </div>
     </section>

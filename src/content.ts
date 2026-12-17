@@ -16,25 +16,22 @@ import tabhse from './assets/shots/tabhse-full.jpg'
 export const profile = {
   name: 'Olusegun Adeyemi',
   role: 'Software engineer, applied AI and full-stack',
-  headline: 'Ten years of production software. Now building AI that is tested before it ships.',
+  headline: 'I lead teams and build full‑stack products.',
   location: 'Lagos, Nigeria. Open to remote roles.',
   /** Small line above the homepage headline. */
-  kicker: 'Olusegun Adeyemi, software engineer in Lagos',
+  kicker: 'Software engineer · Lagos, Nigeria',
   intro:
-    'I work across applied AI and full-stack development. I deliver production systems for healthcare, education, research and business operations: 30+ projects for clients in Africa, Europe, Australia and Canada, with teams of up to six.',
+    'Over 10 years, I’ve delivered 30+ projects across five countries and led teams of up to six. For Handly, I built AI tools for support agents and tested ticket triage and reply drafts across 32 cases.',
   cvUrl: '/Olusegun_Adeyemi_CV.pdf',
   links: [
     { label: 'GitHub', href: 'https://github.com/mrseewhy' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/witholusegun/' },
   ],
-  // Optional. The CV already lists your email, so adding it here exposes nothing new.
-  email: '',
+  email: 'segunisaboy@gmail.com',
 }
 
-/** The case studies listed on the homepage and the Work page, in order, by slug. */
-export const featured = ['global-drug-development', 'tidy-plan-managers', 'confluence', 'farmhackai', 'handly-ai', 'total']
-
-export const workIntro = 'Client systems and independent projects, with the decisions behind them.'
+/** The case studies featured on the homepage, in order, by slug. */
+export const featured = ['global-drug-development', 'handly-ai', 'tidy-plan-managers', 'confluence', 'farmhackai', 'total']
 
 export type Story = {
   client: string
